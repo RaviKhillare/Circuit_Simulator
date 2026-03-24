@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Electric Circuit Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div>
+                <h1>Electric Circuit Simulator</h1>
+                <p>Drag and drop components to build circuits and learn Ohm's Law.</p>
+            </div>
+            <div class="status-banner" id="statusBanner">
+                <span class="status-dot tooltip" id="statusDot"></span>
+                <span class="status-text" id="statusText">Open Circuit</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbox -->
+            <aside class="toolbox panel glass-panel">
+                <h2>Components</h2>
+                <div class="component-list" id="toolbox">
+                    <div class="tool-item" draggable="true" data-type="battery">
+                        <div class="icon battery-icon"></div>
+                        <span>Battery (9V)</span>
+                    </div>
+                    <div class="tool-item" draggable="true" data-type="resistor">
+                        <div class="icon resistor-icon"></div>
+                        <span>Resistor (10Ω)</span>
+                    </div>
+                    <div class="tool-item" draggable="true" data-type="bulb">
+                        <div class="icon bulb-icon"></div>
+                        <span>Light Bulb (15Ω)</span>
+                    </div>
+                    <div class="tool-item" draggable="true" data-type="switch">
+                        <div class="icon switch-icon">
+                            <div class="switch-icon-line"></div>
+                        </div>
+                        <span>Switch</span>
+                    </div>
+                    <div class="tool-item" draggable="true" data-type="wire">
+                        <div class="icon wire-icon"></div>
+                        <span>Wire</span>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3>How to use:</h3>
+                    <ul>
+                        <li>Drag components to canvas</li>
+                        <li>Connect blue terminals together</li>
+                        <li>Click switch to interact</li>
+                        <li>Select a component to delete</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <section class="canvas-container panel glass-panel">
+                <canvas id="circuitCanvas"></canvas>
+                
+                <!-- Floating Control Panel inside Canvas Area -->
+                <div class="control-panel glass-panel hidden" id="controlPanel">
+                    <div class="control-header">
+                        <h3 id="panelTitle">Component</h3>
+                        <button class="icon-btn delete-btn" id="deleteBtn" title="Delete Component">✖</button>
+                    </div>
+                    
+                    <div class="control-body" id="voltageControl" style="display: none;">
+                        <label for="voltageSlider">Voltage (<span id="voltageValue">9</span> V)</label>
+                        <input type="range" id="voltageSlider" min="1" max="24" value="9" step="1">
+                    </div>
+                    
+                    <div class="control-body" id="resistanceControl" style="display: none;">
+                        <label for="resistanceSlider">Resistance (<span id="resistanceValue">10</span> Ω)</label>
+                        <input type="range" id="resistanceSlider" min="1" max="100" value="10" step="1">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Properties Panel -->
+            <aside class="properties panel glass-panel">
+                <h2>Readings</h2>
+                
+                <div class="reading-card">
+                    <div class="reading-label">Total Resistance</div>
+                    <div class="reading-value"><span id="readoutResistance">0.0</span> Ω</div>
+                </div>
+                
+                <div class="reading-card">
+                    <div class="reading-label">Current Flow</div>
+                    <div class="reading-value"><span id="readoutCurrent">0.00</span> A</div>
+                </div>
+                
+                <div class="reading-card warning" id="warningCard" style="display: none;">
+                    <div class="reading-label">Warning</div>
+                    <div class="reading-value message" id="warningMessage">Short Circuit!</div>
+                </div>
+
+                <div class="formula-box">
+                    <h3>Ohm's Law</h3>
+                    <div class="formula">
+                        <span>I</span> = <span>V</span> / <span>R</span>
+                    </div>
+                    <p class="formula-expl" id="formulaExpl">0.00 A = 0 V / 0 Ω</p>
+                </div>
+                
+                <button class="btn secondary-btn" id="clearBtn">Clear Circuit</button>
+            </aside>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
